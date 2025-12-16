@@ -1,0 +1,14 @@
+{
+  "name": "MESSAGE 기본 시나리오",
+  "description": "SMS over IMS / 인스턴트 메시지",
+  "type": "MESSAGE",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821087654321",
+    "message_body": "Hello, this is a test message."
+  }
+}

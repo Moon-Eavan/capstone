@@ -1,0 +1,17 @@
+{
+  "name": "PRACK 기본 시나리오",
+  "description": "1xx 임시 응답 확인 (100rel)",
+  "type": "PRACK",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821087654321",
+    "to_tag": "responder-tag",
+    "rseq": 1,
+    "rack_cseq": 1,
+    "rack_method": "INVITE"
+  }
+}

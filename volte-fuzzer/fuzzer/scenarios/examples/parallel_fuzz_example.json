@@ -1,0 +1,76 @@
+{
+  "parallel": {
+    "workers": 5,
+    "mode": "scenarios"
+  },
+  "defaults": {
+    "type": "INVITE",
+    "transport": "UDP",
+    "dst_ip": "172.22.0.21",
+    "dst_port": 5060,
+    "delay_ms": 50,
+    "base_params": {
+      "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+      "from_user": "111111",
+      "msisdn": "222222",
+      "pcscf_host": "172.22.0.21",
+      "pcscf_port": 5060,
+      "contact_host": "172.22.0.21",
+      "contact_port": 5060
+    }
+  },
+  "sequence": [
+    {
+      "name": "normal_invite",
+      "iterations": 10,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "parallel-normal-{random:6}"
+        }
+      }
+    },
+    {
+      "name": "malformed_sdp",
+      "iterations": 10,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "parallel-malformed-{random:6}"
+        },
+        "sdp": [
+          "v=0\r\no=test 1 1 IN IP4 0.0.0.0\r\ns=-\r\nc=IN IP4 ???\r\nt=0 0\r\nm=audio -1 RTP/AVP 0\r\n",
+          "v=0\r\no=test 1 1 IN IP4 0.0.0.0\r\ns=-\r\nc=IN IP4 0.0.0.0\r\nt=0 0\r\nm=audio 99999999 RTP/AVP 0\r\n"
+        ]
+      }
+    },
+    {
+      "name": "header_overflow",
+      "iterations": 5,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "parallel-overflow-{random:6}",
+          "X-Custom-Header": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+        }
+      }
+    },
+    {
+      "name": "empty_body",
+      "iterations": 5,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "parallel-empty-{random:6}"
+        },
+        "sdp": [""]
+      }
+    },
+    {
+      "name": "special_chars",
+      "iterations": 5,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "parallel-special-{random:6}",
+          "X-Test": ["<script>", "'; DROP TABLE users;--", "\\x00\\x00\\x00"]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "type": "INVITE",
+  "transport": "UDP",
+  "dst_ip": "172.22.0.21",
+  "dst_port": 5060,
+  "iterations": 50,
+  "delay_ms": 500,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "111111",
+    "msisdn": "222222",
+    "pcscf_host": "172.22.0.21",
+    "pcscf_port": 5060,
+    "contact_host": "172.22.0.21",
+    "contact_port": 5060
+  },
+  "fuzz_fields": {
+    "headers": {
+      "X-Probe-Id": "msv20727-authinfo",
+      "Authentication-Info": [
+        "qop=x\\\r\n 1234567890",
+        "qop=x\\\r\n 12345678901234567890",
+        "nextnonce=\\\r\n 1234567890",
+        "rspauth=\\\r\n 1234567890",
+        "qop=x\\\r\n 1234567890123456789012345678901234567890",
+        "qop=\"x\""
+      ]
+    },
+    "sdp": [
+      ""
+    ]
+  }
+}

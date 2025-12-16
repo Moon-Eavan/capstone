@@ -1,0 +1,20 @@
+{
+  "type": "OPTIONS",
+  "transport": "UDP",
+  "dst_ip": "172.22.0.21",
+  "dst_port": 5060,
+  "iterations": 1,
+  "delay_ms": 0,
+  "base_params": {
+    "ue_ip": "10.20.20.2",
+    "ue_port": 7500,
+    "from_user": "pcscf-probe",
+    "pcscf_host": "172.22.0.21",
+    "pcscf_port": 5060
+  },
+  "fuzz_fields": {
+    "headers": {},
+    "sdp": []
+  }
+}
+

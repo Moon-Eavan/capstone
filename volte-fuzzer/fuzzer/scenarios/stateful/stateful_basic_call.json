@@ -1,0 +1,169 @@
+{
+  "mode": "stateful",
+  "metadata": {
+    "name": "Basic VoLTE Call Flow",
+    "version": "1.0",
+    "description": "RFC 3261 compliant call establishment with ADB interaction"
+  },
+  "context": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "caller": "111111",
+    "callee": "222222",
+    "pcscf_host": "172.22.0.21",
+    "pcscf_port": 5060
+  },
+  "handlers": {
+    "packet": {
+      "dst_ip": "10.20.20.2",
+      "dst_port": 5060,
+      "transport": "UDP"
+    },
+    "adb": {
+      "enabled": true,
+      "device_serial": null
+    }
+  },
+  "state_machine": {
+    "initial": "IDLE",
+    "transitions": [
+      {
+        "from": "IDLE",
+        "to": "INVITE_SENT",
+        "trigger": "send_invite",
+        "action": {
+          "type": "sip",
+          "method": "INVITE"
+        }
+      },
+      {
+        "from": "INVITE_SENT",
+        "to": "PROCEEDING",
+        "trigger": "recv_100",
+        "condition": {
+          "response_code": 100
+        }
+      },
+      {
+        "from": "PROCEEDING",
+        "to": "RINGING",
+        "trigger": "recv_180",
+        "condition": {
+          "response_code": 180
+        }
+      },
+      {
+        "from": "RINGING",
+        "to": "RINGING_ANSWERED",
+        "trigger": "adb_answer",
+        "action": {
+          "type": "adb",
+          "command": "tap_answer"
+        }
+      },
+      {
+        "from": "RINGING_ANSWERED",
+        "to": "CONNECTED",
+        "trigger": "recv_200",
+        "condition": {
+          "response_code": 200
+        }
+      },
+      {
+        "from": "CONNECTED",
+        "to": "ACK_SENT",
+        "trigger": "send_ack",
+        "action": {
+          "type": "sip",
+          "method": "ACK"
+        }
+      },
+      {
+        "from": "ACK_SENT",
+        "to": "ESTABLISHED",
+        "trigger": "call_established"
+      },
+      {
+        "from": "ESTABLISHED",
+        "to": "BYE_SENT",
+        "trigger": "send_bye",
+        "action": {
+          "type": "sip",
+          "method": "BYE"
+        }
+      },
+      {
+        "from": "BYE_SENT",
+        "to": "TERMINATED",
+        "trigger": "recv_200_bye",
+        "condition": {
+          "response_code": 200
+        }
+      }
+    ]
+  },
+  "event_bindings": {
+    "on_response": [
+      {
+        "code": 100,
+        "trigger": "recv_100"
+      },
+      {
+        "code": 180,
+        "trigger": "recv_180"
+      },
+      {
+        "code": 200,
+        "trigger": "recv_200"
+      }
+    ]
+  },
+  "execution": {
+    "type": "sequence",
+    "steps": [
+      {
+        "trigger": "send_invite",
+        "description": "Send INVITE to initiate call"
+      },
+      {
+        "wait_for": "recv_100",
+        "timeout": 5,
+        "description": "Wait for 100 Trying"
+      },
+      {
+        "wait_for": "recv_180",
+        "timeout": 10,
+        "description": "Wait for 180 Ringing"
+      },
+      {
+        "trigger": "adb_answer",
+        "description": "Answer call via ADB tap"
+      },
+      {
+        "wait_for": "recv_200",
+        "timeout": 5,
+        "description": "Wait for 200 OK"
+      },
+      {
+        "trigger": "send_ack",
+        "description": "Send ACK to complete call setup"
+      },
+      {
+        "trigger": "call_established",
+        "description": "Mark call as established"
+      },
+      {
+        "delay": 5000,
+        "description": "Hold call for 5 seconds"
+      },
+      {
+        "trigger": "send_bye",
+        "description": "Terminate call"
+      },
+      {
+        "wait_for": "recv_200_bye",
+        "timeout": 5,
+        "description": "Wait for BYE confirmation"
+      }
+    ]
+  }
+}

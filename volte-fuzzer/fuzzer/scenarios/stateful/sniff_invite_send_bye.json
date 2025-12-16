@@ -1,0 +1,42 @@
+{
+  "mode": "stateful",
+  "metadata": {
+    "name": "Sniff INVITE and Send BYE",
+    "version": "1.0",
+    "description": "타겟 단말로 들어오는 INVITE를 스니핑하고 해당 dialog로 BYE를 전송하여 호 종료"
+  },
+  "context": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org"
+  },
+  "sniffer": {
+    "enabled": true,
+    "interface": "br-volte",
+    "ports": [5060, 4060, 6060]
+  },
+  "triggers": [
+    {
+      "name": "invite_detected",
+      "source": "sniff",
+      "on": {
+        "method": "INVITE"
+      },
+      "actions": [
+        {
+          "type": "log",
+          "message": "INVITE detected - sending BYE to terminate call"
+        },
+        {
+          "type": "request",
+          "method": "BYE",
+          "use_event_dialog": true,
+          "delay_ms": 100
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "type": "reactive",
+    "timeout": 120,
+    "max_triggers": 10
+  }
+}

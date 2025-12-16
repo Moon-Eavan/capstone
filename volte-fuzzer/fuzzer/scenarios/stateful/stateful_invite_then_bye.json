@@ -1,0 +1,64 @@
+{
+  "mode": "stateful",
+  "metadata": {
+    "name": "INVITE → Response → BYE",
+    "version": "1.0",
+    "description": "INVITE 응답 수신 후 즉시 BYE 전송"
+  },
+  "context": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "caller": "111111",
+    "callee": "222222"
+  },
+  "handlers": {
+    "packet": {
+      "dst_ip": "10.20.20.2",
+      "dst_port": 5060,
+      "transport": "UDP"
+    }
+  },
+  "state_machine": {
+    "initial": "IDLE",
+    "transitions": [
+      {
+        "from": "IDLE",
+        "to": "INVITE_SENT",
+        "trigger": "send_invite",
+        "action": {"type": "sip", "method": "INVITE"}
+      },
+      {
+        "from": "INVITE_SENT",
+        "to": "GOT_RESPONSE",
+        "trigger": "recv_response"
+      },
+      {
+        "from": "GOT_RESPONSE",
+        "to": "BYE_SENT",
+        "trigger": "send_bye",
+        "action": {"type": "sip", "method": "BYE"}
+      },
+      {
+        "from": "BYE_SENT",
+        "to": "DONE",
+        "trigger": "complete"
+      }
+    ]
+  },
+  "event_bindings": {
+    "on_response": [
+      {"code": 100, "trigger": "recv_response"},
+      {"code": 180, "trigger": "recv_response"},
+      {"code": 200, "trigger": "recv_response"},
+      {"code": 486, "trigger": "recv_response"}
+    ]
+  },
+  "execution": {
+    "type": "sequence",
+    "steps": [
+      {"trigger": "send_invite", "description": "INVITE 전송"},
+      {"wait_for": "recv_response", "timeout": 10, "description": "응답 대기"},
+      {"trigger": "send_bye", "description": "BYE 전송"},
+      {"trigger": "complete"}
+    ]
+  }
+}

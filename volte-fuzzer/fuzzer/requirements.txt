@@ -1,0 +1,6 @@
+# VoLTE Network Fuzzer Dependencies
+# Core dependencies for SIP packet sniffing and network monitoring
+
+# Network packet analysis (required for SipSniffer in monitor/sip_sniffer.py)
+# Used for real-time SIP traffic monitoring and packet capture
+scapy>=2.6.1

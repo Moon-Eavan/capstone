@@ -1,0 +1,13 @@
+{
+  "name": "OPTIONS 기본 시나리오",
+  "description": "UE 생존 확인 (IMS → UE)",
+  "type": "OPTIONS",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "ue_ip": "10.20.20.2",
+  "ue_port": 5060,
+  "base_params": {
+    "from_user": "pcscf-probe"
+  }
+}

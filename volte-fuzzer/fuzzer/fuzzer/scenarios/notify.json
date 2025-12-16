@@ -1,0 +1,17 @@
+{
+  "name": "NOTIFY 기본 시나리오",
+  "description": "구독 정보 변경 알림 (IMS → UE)",
+  "type": "NOTIFY",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "registrar",
+    "msisdn": "821012345678",
+    "event_type": "reg",
+    "subscription_state": "active;expires=3600",
+    "content_type": "application/reginfo+xml",
+    "notify_body": "<?xml version=\"1.0\"?>\r\n<reginfo xmlns=\"urn:ietf:params:xml:ns:reginfo\" version=\"1\" state=\"full\"/>"
+  }
+}

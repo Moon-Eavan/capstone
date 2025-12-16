@@ -1,0 +1,18 @@
+{
+  "name": "PUBLISH 시나리오",
+  "description": "Presence 상태 게시 (UE → IMS 전용)",
+  "warning": "⚠️ UE → IMS 전용: 퍼저가 UE에게 직접 전송 불가. IMS 서버 테스트용으로만 사용.",
+  "type": "PUBLISH",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821012345678",
+    "event_type": "presence",
+    "expires": 3600,
+    "content_type": "application/pidf+xml",
+    "publish_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\r\n<presence xmlns=\"urn:ietf:params:xml:ns:pidf\" entity=\"sip:821012345678@ims.mnc001.mcc001.3gppnetwork.org\">\r\n  <tuple id=\"t1\">\r\n    <status><basic>open</basic></status>\r\n  </tuple>\r\n</presence>"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "mode": "stateful",
+  "metadata": {
+    "name": "Reactive INVITE Intercept",
+    "version": "2.0",
+    "description": "INVITE 요청 감지 시 486 Busy Here로 호 차단 (통합 stateful 모드)"
+  },
+  "context": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org"
+  },
+  "sniffer": {
+    "enabled": true,
+    "interface": "br-volte",
+    "ports": [5060]
+  },
+  "triggers": [
+    {
+      "name": "invite_intercept",
+      "source": "sniff",
+      "on": {
+        "method": "INVITE"
+      },
+      "actions": [
+        {
+          "type": "respond",
+          "response_code": 100,
+          "reason": "Trying",
+          "delay_ms": 0
+        },
+        {
+          "type": "respond",
+          "response_code": 486,
+          "reason": "Busy Here",
+          "delay_ms": 100
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "type": "reactive",
+    "timeout": 120,
+    "max_triggers": 5
+  }
+}

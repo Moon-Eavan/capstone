@@ -1,0 +1,41 @@
+{
+  "mode": "stateful",
+  "metadata": {
+    "name": "Reactive REGISTER Attack",
+    "version": "2.0",
+    "description": "UE의 REGISTER 요청을 감지하여 악성 응답 전송 (통합 stateful 모드)"
+  },
+  "context": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org"
+  },
+  "sniffer": {
+    "enabled": true,
+    "interface": "br-volte",
+    "ports": [5060, 4060, 6060],
+    "filter_src_ip": null,
+    "filter_dst_ip": null
+  },
+  "triggers": [
+    {
+      "name": "register_detected",
+      "source": "sniff",
+      "on": {
+        "method": "REGISTER"
+      },
+      "actions": [
+        {
+          "type": "respond",
+          "response_code": 403,
+          "reason": "Forbidden - Registration Denied",
+          "delay_ms": 0
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "type": "reactive",
+    "timeout": 60,
+    "max_triggers": 10,
+    "stop_on_first": false
+  }
+}

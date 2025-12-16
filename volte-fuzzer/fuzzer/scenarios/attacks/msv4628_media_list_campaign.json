@@ -1,0 +1,102 @@
+{
+  "defaults": {
+    "type": "INVITE",
+    "transport": "UDP",
+    "dst_ip": "172.22.0.21",
+    "dst_port": 5060,
+    "iterations": 1,
+    "delay_ms": 0,
+    "base_params": {
+      "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+      "from_user": "111111",
+      "msisdn": "222222",
+      "pcscf_host": "172.22.0.21",
+      "pcscf_port": 5060,
+      "contact_host": "172.22.0.21",
+      "contact_port": 5060
+    }
+  },
+  "sequence": [
+    {
+      "name": "Invalid leading media line",
+      "description": "Break the first m= line so negotiation drops it and media counts diverge.",
+      "iterations": 50,
+      "delay_ms": 100,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "msv4628-invalid-leading-media"
+        },
+        "sdp": [
+          "v=0\r\no=111111 3001 3001 IN IP4 172.22.0.21\r\ns=MSV4628 Invalid Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application ??? ??? ???\r\na=fmtp:??? bad\r\nm=audio 49300 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3001 3001 IN IP4 172.22.0.21\r\ns=MSV4628 Invalid Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application 0 RTP/AVP\r\na=fmtp:0 0\r\nm=audio 49300 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3001 3001 IN IP4 172.22.0.21\r\ns=MSV4628 Invalid Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=message 65535 UDP/TLS/RTP/SAVP\r\na=inactive\r\nm=audio 49300 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3001 3001 IN IP4 172.22.0.21\r\ns=MSV4628 Invalid Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application weird 0 INVALID\r\na=fmtp:126 ???\r\nm=audio 49300 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n"
+        ]
+      }
+    },
+    {
+      "name": "Garbage media parameters",
+      "description": "Stuff illegal port/proto combinations into m= lines.",
+      "iterations": 60,
+      "delay_ms": 80,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "msv4628-garbage-media"
+        },
+        "sdp": [
+          "v=0\r\no=111111 3002 3002 IN IP4 172.22.0.21\r\ns=MSV4628 Garbage Params\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application weird 0 RTP/AVP 126\r\na=rtpmap:126 weird/8000\r\na=garbage:1\r\nm=audio 49302 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3002 3002 IN IP4 172.22.0.21\r\ns=MSV4628 Garbage Params\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application 999999 INVALID 0\r\na=fmtp:126 bad\r\nm=audio 49302 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3002 3002 IN IP4 172.22.0.21\r\ns=MSV4628 Garbage Params\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=video -1 RTP/AVP 31\r\na=rtpmap:31 H261/90000\r\nm=audio 49302 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\na=sendrecv\r\n"
+        ]
+      }
+    },
+    {
+      "name": "Multiple invalid media blocks",
+      "description": "Send several impossible m= sections before the real audio.",
+      "iterations": 70,
+      "delay_ms": 60,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "msv4628-multiple-invalid"
+        },
+        "sdp": [
+          "v=0\r\no=111111 3003 3003 IN IP4 172.22.0.21\r\ns=MSV4628 Multiple Invalid\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application ??? ???\r\na=invalid:1\r\nm=application weird 0 BAD\r\na=invalid:2\r\nm=video -1 RTP/AVP 31\r\na=invalid:3\r\nm=audio 49304 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3003 3003 IN IP4 172.22.0.21\r\ns=MSV4628 Multiple Invalid\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=unknown 0 0 0\r\nm=invalid 9999 BAD\r\nm=data ??? ???\r\na=invalid:overflow\r\nm=audio 49304 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3003 3003 IN IP4 172.22.0.21\r\ns=MSV4628 Multiple Invalid\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application weird 0 INVALID\r\nm=message 65535 SCTP\r\nm=video 0 RTP/AVP\r\nm=application garbage garbage\r\nm=audio 49304 RTP/AVP 0 8\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=sendrecv\r\n"
+        ]
+      }
+    },
+    {
+      "name": "Mixed valid/invalid media",
+      "description": "Interleave broken media with a normal audio stream.",
+      "iterations": 80,
+      "delay_ms": 50,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "msv4628-mixed-media"
+        },
+        "sdp": [
+          "v=0\r\no=111111 3004 3004 IN IP4 172.22.0.21\r\ns=MSV4628 Mixed Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application ??? ??? 126\r\na=fmtp:126 ???\r\nm=audio 49306 RTP/AVP 0 8 96\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=rtpmap:96 AMR/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3004 3004 IN IP4 172.22.0.21\r\ns=MSV4628 Mixed Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=video -1 RTP/AVP 31\r\na=inactive\r\nm=audio 49306 RTP/AVP 0 8 96\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=rtpmap:96 AMR/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3004 3004 IN IP4 172.22.0.21\r\ns=MSV4628 Mixed Media\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application 9 RTP/AVP 127\r\na=bundle-only:1\r\nm=audio 49306 RTP/AVP 0 8 96\r\na=rtpmap:0 PCMU/8000\r\na=rtpmap:8 PCMA/8000\r\na=rtpmap:96 AMR/8000\r\na=sendrecv\r\n"
+        ]
+      }
+    },
+    {
+      "name": "Attribute flood on invalid media",
+      "description": "Attach a large number of attributes to malformed media blocks.",
+      "iterations": 90,
+      "delay_ms": 40,
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "msv4628-attribute-flood"
+        },
+        "sdp": [
+          "v=0\r\no=111111 3005 3005 IN IP4 172.22.0.21\r\ns=MSV4628 Attribute Flood\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application 0 RTP/AVP 126 127 128\r\na=rtpmap:126 invalid/8000\r\na=rtpmap:127 garbage/8000\r\na=rtpmap:128 unknown/8000\r\na=fmtp:126 ???\r\na=fmtp:127 ???\r\na=garbage:1\r\na=garbage:2\r\na=garbage:3\r\nm=audio 49308 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3005 3005 IN IP4 172.22.0.21\r\ns=MSV4628 Attribute Flood\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application 0 RTP/AVP 126\r\na=rtcp-mux:maybe\r\na=bundle-only:1\r\na=garbage:flood\r\nm=audio 49308 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\na=sendrecv\r\n",
+          "v=0\r\no=111111 3005 3005 IN IP4 172.22.0.21\r\ns=MSV4628 Attribute Flood\r\nc=IN IP4 172.22.0.21\r\nt=0 0\r\nm=application 0 RTP/AVP 96\r\na=inactive\r\na=sendonly\r\na=recvonly\r\na=sendrecv\r\nm=audio 49308 RTP/AVP 0\r\na=rtpmap:0 PCMU/8000\r\na=sendrecv\r\n"
+        ]
+      }
+    }
+  ]
+}

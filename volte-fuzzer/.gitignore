@@ -1,0 +1,6 @@
+.env
+docs/
+__pycache__/
+*.pyc
+log/
+*.md

@@ -1,0 +1,14 @@
+{
+  "name": "REGISTER 시나리오",
+  "description": "IMS 등록 요청 (UE → IMS 전용)",
+  "warning": "⚠️ UE → IMS 전용: 퍼저가 UE에게 직접 전송 불가. IMS 서버 테스트용으로만 사용.",
+  "type": "REGISTER",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "user": "821012345678",
+    "expires": 3600
+  }
+}

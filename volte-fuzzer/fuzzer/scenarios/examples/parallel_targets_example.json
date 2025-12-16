@@ -1,0 +1,32 @@
+{
+  "parallel": {
+    "workers": 3,
+    "mode": "targets"
+  },
+  "targets": [
+    {"dst_ip": "172.22.0.21", "dst_port": 5060},
+    {"dst_ip": "172.22.0.19", "dst_port": 4060},
+    {"dst_ip": "172.22.0.20", "dst_port": 6060}
+  ],
+  "defaults": {
+    "type": "OPTIONS",
+    "transport": "UDP",
+    "iterations": 5,
+    "delay_ms": 100,
+    "base_params": {
+      "from_user": "probe",
+      "ue_ip": "10.20.20.2",
+      "ue_port": 5060
+    }
+  },
+  "sequence": [
+    {
+      "name": "probe_all_targets",
+      "fuzz_fields": {
+        "headers": {
+          "X-Probe-Id": "multi-target-{random:8}"
+        }
+      }
+    }
+  ]
+}

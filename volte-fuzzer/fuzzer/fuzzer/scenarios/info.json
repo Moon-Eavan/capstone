@@ -1,0 +1,16 @@
+{
+  "name": "INFO 기본 시나리오",
+  "description": "세션 중 제어 정보 (DTMF)",
+  "type": "INFO",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821087654321",
+    "to_tag": "responder-tag",
+    "info_content_type": "application/dtmf-relay",
+    "info_body": "Signal=5\r\nDuration=160"
+  }
+}

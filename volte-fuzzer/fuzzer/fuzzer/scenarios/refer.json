@@ -1,0 +1,15 @@
+{
+  "name": "REFER 기본 시나리오",
+  "description": "통화 전달 (Call Transfer)",
+  "type": "REFER",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821087654321",
+    "to_tag": "responder-tag",
+    "refer_to": "821099999999"
+  }
+}

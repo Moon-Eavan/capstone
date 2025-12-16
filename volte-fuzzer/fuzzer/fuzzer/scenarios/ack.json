@@ -1,0 +1,14 @@
+{
+  "name": "ACK 기본 시나리오",
+  "description": "200 OK 확인, 세션 수립 확정",
+  "type": "ACK",
+  "transport": "UDP",
+  "dst_ip": "10.0.0.1",
+  "dst_port": 5060,
+  "base_params": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "from_user": "821012345678",
+    "msisdn": "821087654321",
+    "to_tag": "responder-tag"
+  }
+}

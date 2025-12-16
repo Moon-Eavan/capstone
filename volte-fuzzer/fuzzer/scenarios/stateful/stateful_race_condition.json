@@ -1,0 +1,47 @@
+{
+  "mode": "stateful",
+  "metadata": {
+    "name": "Race Condition Attack",
+    "version": "1.0",
+    "description": "Concurrent INVITE flooding to trigger race conditions"
+  },
+  "context": {
+    "domain": "ims.mnc001.mcc001.3gppnetwork.org",
+    "caller": "111111",
+    "callee": "222222",
+    "pcscf_host": "172.22.0.21",
+    "pcscf_port": 5060
+  },
+  "handlers": {
+    "packet": {
+      "dst_ip": "10.20.20.2",
+      "dst_port": 5060,
+      "transport": "UDP"
+    }
+  },
+  "state_machine": {
+    "initial": "IDLE",
+    "transitions": [
+      {
+        "from": "IDLE",
+        "to": "ATTACKING",
+        "trigger": "start_attack"
+      },
+      {
+        "from": "ATTACKING",
+        "to": "IDLE",
+        "trigger": "attack_complete"
+      }
+    ]
+  },
+  "execution": {
+    "type": "attack",
+    "attack_type": "race_condition",
+    "config": {
+      "concurrent_count": 10,
+      "target_trigger": "send_invite",
+      "timing_window_ms": 50,
+      "iterations": 5
+    }
+  }
+}
